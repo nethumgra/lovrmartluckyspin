@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovzmart Lucky Spin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-wrap">
+      <span class="logo-icon">💗</span>
+      <h1 class="headline">Lovzmart Lucky Spin</h1>
+      <span class="logo-icon">💗</span>
+    </div>
+    <p class="tagline">Spin the wheel of love &amp; win amazing gifts!</p>
+  </header>
+
+  <!-- Mode Switch -->
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnNormal" onclick="setMode('normal')">💫 Normal</button>
+    <button class="mode-btn"        id="btnUltra"  onclick="setMode('ultra')">⚡ Ultra</button>
+  </div>
+
+  <!-- Wheel -->
+  <div class="wheel-section">
+    <div class="wheel-container" id="wheelContainer">
+      <canvas id="wheelCanvas" width="320" height="320"></canvas>
+      <div class="pointer">▼</div>
+    </div>
+  </div>
+
+  <!-- Counters -->
+  <div class="spin-info">
+    <span class="spin-badge" id="modeBadge">💫 Normal</span>
+    <span class="spin-badge">Spin #<span id="spinNum">0</span></span>
+    <span class="spin-badge cycle">Cycle <span id="cycleNum">1</span></span>
+  </div>
+
+  <!-- Spin Button -->
+  <button class="spin-btn" id="spinBtn" onclick="spinWheel()">
+    ✨ SPIN NOW ✨
+  </button>
+
+  <!-- Result -->
+  <div class="result-box" id="resultBox" style="display:none;">
+    <div class="result-icon" id="resultIcon"></div>
+    <div class="result-text" id="resultText"></div>
+    <div class="result-sub"  id="resultSub"></div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section">
+    <h3 class="history-title">Recent Spins</h3>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <!-- Dev Bar -->
+  <div class="dev-bar">
+    <button class="dev-btn"       onclick="toggleTestPanel()">🧪 Test Panel</button>
+    <button class="dev-btn reset" onclick="resetGame()">🔄 Reset</button>
+    <span class="test-score" id="testScore">0 / 0 PASS</span>
+  </div>
+
+  <!-- Test Panel -->
+  <div id="testPanelWrap" style="display:none;" class="test-panel-wrap">
+    <h4 class="test-title">🔬 Sequence Test Log</h4>
+    <div class="test-legend">
+      <span class="lp">✅ PASS</span> = Correct segment &nbsp;|&nbsp;
+      <span class="lf">❌ FAIL</span> = Wrong segment
+    </div>
+    <div class="test-scroll">
+      <table id="testTable" class="test-table">
+        <thead>
+          <tr>
+            <th>Spin #</th><th>Step</th><th>Expected</th><th>Got</th><th>Result</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h4 class="test-title" style="margin-top:16px;">📋 Sequence Guide (15 Steps)</h4>
+    <div class="seq-grid">
+      <div class="seq-item empty">Spin 1<br><strong>Empty</strong></div>
+      <div class="seq-item empty">Spin 2<br><strong>Empty</strong></div>
+      <div class="seq-item empty">Spin 3<br><strong>Empty</strong></div>
+      <div class="seq-item win1" >Spin 4<br><strong>1 🎁</strong></div>
+      <div class="seq-item empty">Spin 5<br><strong>Empty</strong></div>
+      <div class="seq-item empty">Spin 6<br><strong>Empty</strong></div>
+      <div class="seq-item empty">Spin 7<br><strong>Empty</strong></div>
+      <div class="seq-item try"  >Spin 8<br><strong>Try Again</strong></div>
+      <div class="seq-item empty">Spin 9<br><strong>Empty</strong></div>
+      <div class="seq-item win1" >Spin 10<br><strong>1 🎁</strong></div>
+      <div class="seq-item empty">Spin 11<br><strong>Empty</strong></div>
+      <div class="seq-item empty">Spin 12<br><strong>Empty</strong></div>
+      <div class="seq-item win1" >Spin 13<br><strong>1 🎁</strong></div>
+      <div class="seq-item try"  >Spin 14<br><strong>Try Again</strong></div>
+      <div class="seq-item big"  >Spin 15<br><strong>Big Win 🏆</strong></div>
+    </div>
+  </div>
+
+</div><!-- end app-wrapper -->
+
+<script src="script.js"></script>
+</body>
+</html>
