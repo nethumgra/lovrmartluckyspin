@@ -233,6 +233,7 @@ body {
 .seq-item.empty  { background: #FFD6EB; color: #cc4499; border-color: #FFB3D9; }
 .seq-item.try    { background: #fff3cd; color: #9b6900; border-color: #ffc107; }
 .seq-item.win1   { background: #d4edda; color: #155724; border-color: #28a745; }
+.seq-item.win2   { background: #cce5ff; color: #004085; border-color: #007bff; box-shadow: 0 0 8px rgba(0,123,255,.3); }
 .seq-item.big    { background: #fff8; color: #FF1A8C; border-color: #FF66B2; box-shadow: 0 0 10px rgba(255,102,178,.4); }
 
 /* Responsive */

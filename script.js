@@ -20,20 +20,39 @@ const SEGMENTS = [
   { label:'4',         sublabel:'💎 Prize 3',  color:'#FF1A8C', textColor:'#ffffff' },
 ];
 
-// ── Secret Sequence (15 steps) ────────────────
-// 1,2,3→Empty | 4→Prize1 | 5,6,7→Empty | 8→TryAgain
-// 9→Empty | 10→Prize1 | 11,12→Empty | 13→Prize1 | 14→TryAgain | 15→BigWin
-const SPIN_SEQ = [0,0,0,2,0,0,0,1,0,2,0,0,2,1,-1];
+// ── Secret Sequence (20 steps) ────────────────
+// 1,2→Empty | 3→Win Number1 | 4-9→Empty/TryAgain
+// 10→Win Number2 | 11-19→Empty/TryAgain | 20→SUPER WIN Number4
+//
+// Index: 0=Empty, 1=TryAgain, 2=Win1(🎁), 3=Win2(🏆), 4=Win3(🌟), 5=Win4(💎)
+// Spins:  1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25
+const SPIN_SEQ = [0,  0,  2,  0,  0,  0,  0,  1,  0,  3,  0,  0,  0,  2,  0,  0,  1,  0,  0,  5,  0,  1,  0,  0,  2];
+
+function getSegForSpin(n) {
+  const idx = (n - 1) % 25;
+  return SPIN_SEQ[idx];
+}
 
 const EXP_LABELS = [
-  'Empty','Empty','Empty','1 (Small 🎁)',
-  'Empty','Empty','Empty','Try Again',
-  'Empty','1 (Small 🎁)','Empty','Empty',
-  '1 (Small 🎁)','Try Again','Big Win (2/3/4)'
+  'Empty','Empty',
+  'WIN 1 🎁 (Number 1)',
+  'Empty','Empty','Empty','Empty',
+  'Try Again',
+  'Empty',
+  'WIN 2 🏆 (Number 2)',
+  'Empty','Empty','Empty',
+  'WIN 1 🎁 (Number 1)',
+  'Empty','Empty',
+  'Try Again',
+  'Empty','Empty',
+  'SUPER WIN 💎 (Number 4)',
+  'Empty',
+  'Try Again',
+  'Empty','Empty','WIN 1 🎁 (Number 1)'
 ];
 
 const VALID_MAP = [
-  [0],[0],[0],[2],[0],[0],[0],[1],[0],[2],[0],[0],[2],[1],[3,4,5]
+  [0],[0],[2],[0],[0],[0],[0],[1],[0],[3],[0],[0],[0],[2],[0],[0],[1],[0],[0],[5],[0],[1],[0],[0],[2]
 ];
 
 // ── Sound System ──────────────────────────────
@@ -103,12 +122,6 @@ function resizeCanvas() {
   const s = getCanvasSize();
   canvas.width = canvas.height = s;
   drawWheel(currentAngle);
-}
-
-function getSegForSpin(n) {
-  const idx = (n - 1) % 15;
-  const v   = SPIN_SEQ[idx];
-  return v === -1 ? 3 + Math.floor(Math.random() * 3) : v;
 }
 
 // ── Draw Wheel ────────────────────────────────
@@ -183,7 +196,7 @@ function spinWheel() {
 
   // Update UI — show mode-specific count and cycle
   document.getElementById('spinNum').textContent  = myCount;
-  document.getElementById('cycleNum').textContent = Math.ceil(myCount / 15);
+  document.getElementById('cycleNum').textContent = Math.ceil(myCount / 25);
 
   // Sequence uses this mode's count (same 15-step routing, independent per mode)
   const seg = getSegForSpin(myCount);
@@ -298,13 +311,13 @@ function renderHistory() {
 function addTestRow(spinNum, actualSeg) {
   const tbody = document.querySelector('#testTable tbody');
   if (!tbody) return;
-  const step = (spinNum - 1) % 15;
+  const step = (spinNum - 1) % 25;
   const pass = VALID_MAP[step].includes(actualSeg);
   const modeTag = currentMode === 'ultra' ? '⚡' : '💫';
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td>${modeTag} #${spinNum}</td>
-    <td>${step+1} / 15</td>
+    <td>${step+1} / 25</td>
     <td>${EXP_LABELS[step]}</td>
     <td><strong>${SEGMENTS[actualSeg].label}</strong></td>
     <td class="${pass?'tp':'tf'}">${pass?'✅ PASS':'❌ FAIL'}</td>
@@ -352,7 +365,7 @@ function setMode(m) {
   // Update counters to show this mode's own numbers
   const c = spinCounts[m];
   document.getElementById('spinNum').textContent  = c;
-  document.getElementById('cycleNum').textContent = c === 0 ? 1 : Math.ceil(c / 15);
+  document.getElementById('cycleNum').textContent = c === 0 ? 1 : Math.ceil(c / 25);
 
   // Refresh history to show this mode's spins first
   renderHistory();
